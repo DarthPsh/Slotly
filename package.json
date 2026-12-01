@@ -2,13 +2,12 @@
   "name": "slotly",
   "private": true,
   "type": "module",
-  "workspaces": ["apps/*"],
   "scripts": {
-    "dev:api": "npm run dev -w @slotly/api",
-    "dev:web": "npm run dev -w @slotly/web",
-    "test": "npm test --workspaces --if-present",
-    "typecheck": "npm run typecheck --workspaces --if-present",
-    "build": "npm run build --workspaces --if-present"
+    "dev:api": "pnpm --filter @slotly/api dev",
+    "dev:web": "pnpm --filter @slotly/web dev",
+    "test": "pnpm -r --if-present test",
+    "typecheck": "pnpm -r --if-present typecheck",
+    "build": "pnpm -r --if-present build"
   },
   "engines": { "node": ">=22" }
 }
